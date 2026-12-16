@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { wa, MSG } from '../data/site';
+---
+<Base title="Esta página no existe | CnD Connections" description="La página que buscas no existe o cambió de dirección." noindex={true}>
+  <section class="section">
+    <div class="wrap nf">
+      <h1>Esta página no existe</h1>
+      <p class="lead">Puede que el enlace esté mal escrito o que la página haya cambiado de lugar. Vuelve al inicio o escríbenos y te ayudamos.</p>
+      <div class="acts">
+        <a class="btn btn-primary" href="/">Volver al inicio</a>
+        <a class="btn btn-ghost" href={wa(MSG.general)} target="_blank" rel="noopener"><WaIcon /> Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { max-width: 42rem; }
+  .nf h1 { font-size: var(--step-3); margin-bottom: 1.25rem; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+</style>

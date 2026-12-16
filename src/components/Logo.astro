@@ -1,0 +1,18 @@
+---
+// Logo de CnD Connections: símbolo oficial (public/brand, generado con `npm run brand`) + nombre.
+// tone="light" usa el símbolo a una tinta en blanco, para fondos oscuros.
+interface Props { tone?: 'ink' | 'light' }
+const { tone = 'ink' } = Astro.props;
+const src = tone === 'light' ? '/brand/cnd-simbolo-blanco.png' : '/brand/cnd-simbolo.png';
+---
+<span class:list={['logo', tone]} translate="no">
+  <img src={src} alt="" width="264" height="160" />
+  <span class="word"><b>CnD</b> Connections</span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink); }
+  .logo.light { color: #fff; }
+  img { width: auto; height: 2.1rem; flex: none; }
+  .word { font: 600 1.15rem/1 var(--display); font-stretch: 85%; letter-spacing: -0.01em; white-space: nowrap; }
+  .word b { font-weight: 800; }
+</style>

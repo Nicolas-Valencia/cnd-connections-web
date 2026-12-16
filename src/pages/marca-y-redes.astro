@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import IgGrid from '../components/IgGrid.astro';
+import WaIcon from '../components/WaIcon.astro';
+import Faq from '../components/Faq.astro';
+import Closing from '../components/Closing.astro';
+import { wa, MSG } from '../data/site';
+
+const services = [
+  {
+    id: 'identidad',
+    t: 'Identidad de marca',
+    kind: 'Proyecto único',
+    d: 'El punto de partida. Definimos cómo se ve tu negocio para que se reconozca en un aviso, en una tarjeta o en una historia de Instagram.',
+    items: ['Logo y sus versiones (horizontal, ícono, una tinta)', 'Paleta de colores y tipografías', 'Manual de marca con reglas de uso', 'Tarjeta de presentación, foto de perfil y portada de redes', 'Archivos finales listos para imprimir y para digital'],
+    msg: MSG.marca,
+    cta: 'Cotizar mi marca',
+  },
+  {
+    id: 'redes',
+    t: 'Manejo de redes sociales',
+    kind: 'Mensual',
+    d: 'Nos encargamos de tu Instagram y Facebook cada mes: qué publicar, cómo se ve y cuándo sale. Tú apruebas antes de publicar.',
+    items: ['Estrategia y calendario de contenido del mes', 'Diseño de publicaciones, carruseles e historias', 'Edición de reels con el material de tu negocio', 'Textos de cada publicación', 'Programación y publicación', 'Informe mensual: qué funcionó y qué ajustamos'],
+    msg: MSG.redes,
+    cta: 'Cotizar manejo de redes',
+  },
+  {
+    id: 'piezas',
+    t: 'Piezas gráficas',
+    kind: 'Por pedido',
+    d: 'Para cuando necesitas algo puntual con la cara de tu marca.',
+    items: ['Volantes, pendones y avisos', 'Menús, catálogos y listas de precios', 'Presentaciones y propuestas comerciales', 'Piezas para campañas y temporadas'],
+    msg: MSG.piezas,
+    cta: 'Pedir una pieza',
+  },
+];
+
+const steps = [
+  { t: 'Conocemos tu negocio', d: 'Una conversación sobre tus clientes, tu competencia y cómo quieres que te perciban. Sin eso, cualquier diseño es adivinar.' },
+  { t: 'Propuesta visual', d: 'Te presentamos el concepto de la marca o el plan de contenido, con el porqué de cada decisión.' },
+  { t: 'Ajustes', d: 'Revisas y pides cambios. Las rondas de ajuste quedan definidas en la propuesta desde el principio.' },
+  { t: 'Entrega y publicación', d: 'Recibes los archivos de tu marca o vemos el contenido publicado en tus redes, según el servicio.' },
+];
+
+const faqs = [
+  { q: '¿Cuánto cuesta?', a: 'Depende de lo que necesites. La identidad de marca es un pago único; el manejo de redes es una mensualidad según cuántas publicaciones, historias y reels quieras al mes. Te enviamos una cotización cerrada después de conocer tu negocio.' },
+  { q: '¿Puedo contratar solo el logo?', a: 'Sí. Cada servicio se contrata por separado. Si más adelante quieres redes o una página web, ya partimos de tu marca.' },
+  { q: '¿Los archivos de mi marca son míos?', a: 'Sí. Al terminar el proyecto te entregamos los archivos finales de tu logo y tu manual de marca para que los uses donde quieras.' },
+  { q: '¿Ustedes publican por mí?', a: 'Sí, en el manejo de redes nos encargamos de programar y publicar. Antes de cada mes te enviamos el calendario para que lo apruebes.' },
+  { q: '¿Me garantizan seguidores o ventas?', a: 'No, y desconfía de quien lo haga. No compramos seguidores ni prometemos cifras. Lo que sí hacemos es medir cada mes qué contenido trae conversaciones y ajustar el plan con esos datos.' },
+  { q: 'Ya tengo un paquete de consultorio o clínica. ¿Puedo sumar redes?', a: 'Sí. Puedes agregar el manejo de redes a tu mensualidad y queda todo con el mismo equipo: marca, web, redes y AtendiIA.' },
+];
+---
+<Base
+  title="Diseño de marca y manejo de redes sociales en Armenia | CnD Connections"
+  description="Diseño de logo e identidad de marca, manejo de Instagram y Facebook, y piezas gráficas para negocios del Eje Cafetero. Redes conectadas con tu página web y tu WhatsApp."
+  waMessage={MSG.diseno}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Una marca que se reconoce y redes que traen clientes a tu WhatsApp</h1>
+        <p class="lead">Diseñamos el logo y la identidad de tu negocio, creamos el contenido de tus redes y lo publicamos por ti. Y como también hacemos tu web y tu WhatsApp, quien te descubre en Instagram tiene a dónde escribir.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={wa(MSG.diseno)} target="_blank" rel="noopener"><WaIcon /> Cotizar marca o redes</a>
+          <a class="btn btn-ghost" href="#servicios">Ver qué incluye</a>
+        </div>
+      </div>
+      <div class="hero-visual"><IgGrid /></div>
+    </div>
+  </section>
+
+  <section class="section services" id="servicios" aria-labelledby="serv-h">
+    <div class="wrap">
+      <h2 id="serv-h" class="measure">Tres formas de trabajar tu marca</h2>
+      <div class="svc-list">
+        {services.map((s) => (
+          <article class="svc" id={s.id}>
+            <div class="svc-head">
+              <p class="kind">{s.kind}</p>
+              <h3>{s.t}</h3>
+              <p class="svc-d">{s.d}</p>
+              <a class="btn btn-ghost" href={wa(s.msg)} target="_blank" rel="noopener"><WaIcon /> {s.cta}</a>
+            </div>
+            <ul class="check-list">{s.items.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section connected" aria-labelledby="con-h">
+    <div class="wrap con-grid">
+      <h2 id="con-h">Redes conectadas con el resto de tu negocio</h2>
+      <div class="con-copy">
+        <p class="lead">Muchas cuentas publican bonito y terminan en un “escríbenos al DM” que nadie contesta. Como en CnD hacemos diseño y tecnología, tu perfil lleva a algo que funciona.</p>
+        <ol class="flow" aria-label="Recorrido de un cliente">
+          <li><b>Ve tu publicación</b><span>Contenido con tu marca, pensado para tu tipo de cliente.</span></li>
+          <li><b>Toca el enlace de tu perfil</b><span>Llega a tu página web o directo a tu WhatsApp.</span></li>
+          <li><b>Escribe y le responden</b><span>En consultorios, AtendiIA le contesta y le agenda la cita a cualquier hora.</span></li>
+        </ol>
+        <a href="/clinicas">Ver paquetes para consultorios y clínicas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process" aria-labelledby="proc-h">
+    <div class="wrap">
+      <h2 id="proc-h" class="measure">Cómo trabajamos</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="n" aria-hidden="true">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+
+  <Closing
+    title="Cuéntanos cómo quieres que se vea tu negocio"
+    text="Escríbenos con el nombre de tu negocio y lo que necesitas: marca, redes o una pieza puntual. Te respondemos con preguntas concretas y una cotización."
+    msg={MSG.diseno}
+  />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero h1 { font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4.4rem); }
+  .hero .lead { margin-top: 1.4rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; margin-top: 2rem; }
+  .hero-visual { display: grid; justify-items: center; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero .lead { font-size: 1.1rem; }
+  }
+
+  .services { background: var(--surface); border-top: 1px solid var(--line); }
+  .svc-list { margin-top: clamp(2rem, 4vw, 3rem); border-top: 2px solid var(--ink); }
+  .svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
+  .svc-head { display: grid; gap: 0.9rem; justify-items: start; align-content: start; }
+  .kind { font-weight: 650; color: var(--azul); }
+  .svc h3 { font-size: var(--step-3); font-stretch: 80%; line-height: 1; }
+  .svc-d { color: var(--muted); font-size: var(--step-1); line-height: 1.5; max-width: 30rem; margin-bottom: 0.4rem; }
+  .svc .check-list { align-content: start; padding-top: 0.4rem; }
+  @media (max-width: 800px) { .svc { grid-template-columns: 1fr; } }
+
+  .connected { background: var(--ink); color: #c9d0e3; }
+  .connected h2 { color: #fff; }
+  .con-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  .con-copy { display: grid; gap: 1.75rem; justify-items: start; }
+  .connected .lead { color: #dfe4f1; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; width: 100%; counter-reset: f; }
+  .flow li { counter-increment: f; position: relative; display: grid; gap: 0.2rem; padding: 0 0 1.4rem 2.75rem; }
+  .flow li::before {
+    content: counter(f); position: absolute; left: 0; top: -0.1rem;
+    display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: var(--sun); color: var(--ink); font: 800 0.95rem/1 var(--display);
+  }
+  .flow li:not(:last-child)::after { content: ''; position: absolute; left: 0.9rem; top: 2rem; bottom: 0.2rem; width: 2px; background: rgb(255 255 255 / 0.2); }
+  .flow b { color: #fff; font-size: 1.1rem; }
+  .connected a { color: #fff; font-weight: 600; }
+  .connected a:hover { color: var(--sun); }
+  .connected :focus-visible { outline-color: var(--sun); }
+  @media (max-width: 800px) { .con-grid { grid-template-columns: 1fr; } }
+
+  .process { background: var(--sun-soft); }
+</style>

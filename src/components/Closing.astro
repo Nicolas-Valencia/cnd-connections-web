@@ -1,0 +1,34 @@
+---
+import WaIcon from './WaIcon.astro';
+import { SITE, wa, MSG } from '../data/site';
+interface Props { title?: string; text?: string; msg?: string }
+const {
+  title = 'Cuéntanos qué necesita tu negocio',
+  text = 'Escríbenos por WhatsApp. Te respondemos el mismo día hábil y, si estás en el Eje Cafetero, vamos a tu negocio.',
+  msg = MSG.general,
+} = Astro.props;
+---
+<section class="closing" id="contacto" aria-labelledby="contacto-h">
+  <div class="wrap closing-grid">
+    <h2 id="contacto-h">{title}</h2>
+    <div>
+      <p>{text}</p>
+      <div class="actions">
+        <a class="btn btn-sun" href={wa(msg)} target="_blank" rel="noopener"><WaIcon /> Escribir al {SITE.whatsappDisplay}</a>
+        {SITE.email && <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .closing { background: var(--azul); color: #fff; padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .closing h2 { color: #fff; }
+  .closing-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  .closing-grid > div { display: grid; gap: 1.5rem; }
+  .closing p { font-size: var(--step-1); line-height: 1.5; max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .mail { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+  .mail:hover { color: var(--sun-soft); }
+  .closing :focus-visible { outline-color: var(--sun); }
+  @media (max-width: 800px) { .closing-grid { grid-template-columns: 1fr; } }
+</style>

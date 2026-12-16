@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import WaIcon from '../components/WaIcon.astro';
+import Faq from '../components/Faq.astro';
+import Closing from '../components/Closing.astro';
+import { SITE, wa, MSG, cop, SINGLES } from '../data/site';
+
+const builds = [
+  { t: 'Páginas web', d: 'Para presentar tu negocio, mostrar tus servicios y recibir clientes por WhatsApp. Rápidas, bien posicionadas en Google y fáciles de actualizar.', p: `Desde ${cop(SINGLES.webPresencia)}` },
+  { t: 'Tiendas en línea', d: 'Catálogo con tus productos, carrito, pedidos y pagos en línea o por WhatsApp, conectados a tu inventario.', p: 'Según catálogo y pagos' },
+  { t: 'Inventarios y ventas', d: 'Control de existencias, entradas y salidas, ventas del día y reportes, desde el computador o el celular.', p: `Desde ${cop(SINGLES.sistemasDesde)}` },
+  { t: 'Sistemas internos', d: 'Agendas, órdenes de trabajo, clientes, cotizaciones o lo que hoy llevas en Excel y cuadernos, en un solo sistema.', p: `Desde ${cop(SINGLES.sistemasDesde)}` },
+  { t: 'Automatizaciones con WhatsApp', d: 'Respuestas, confirmaciones y avisos automáticos usando la API oficial de WhatsApp de Meta.', p: 'Según el alcance' },
+];
+
+const steps = [
+  { t: 'Entendemos el problema', d: 'Hablamos contigo y con quien usa el proceso todos los días. Vemos qué se hace a mano y dónde se pierde tiempo o dinero.' },
+  { t: 'Propuesta y alcance', d: 'Te entregamos por escrito qué se construye, qué no, el precio cerrado y las fechas de cada entrega.' },
+  { t: 'Desarrollo por entregas', d: 'Construimos por partes y las pruebas en el camino. Los cambios se ven temprano, no al final.' },
+  { t: 'Entrega y capacitación', d: 'Publicamos, migramos tus datos si hace falta y enseñamos a tu equipo a usarlo.' },
+];
+
+const faqs = [
+  { q: '¿Cuánto cuesta un sistema a la medida?', a: `Depende de lo que tenga que hacer. Calculamos las horas de trabajo y te damos un precio cerrado antes de empezar. Los sistemas parten de ${cop(SINGLES.sistemasDesde)} y las páginas web de ${cop(SINGLES.webPresencia)}.` },
+  { q: '¿Cómo se paga?', a: 'En los sistemas: 50 % al firmar la propuesta, 30 % en la entrega parcial y 20 % al final. Así pagas a medida que ves avances.' },
+  { q: '¿Cuánto se demora?', a: 'Lo acordamos en la propuesta según el alcance, con una fecha por cada entrega. Una página web toma menos que un sistema con inventario y usuarios.' },
+  { q: '¿Qué pasa después de la entrega?', a: `Ofrecemos mantenimiento mensual: hosting, copias de seguridad, actualizaciones y soporte. Para una página web son ${cop(SINGLES.mantenimiento)} al mes; para sistemas se cotiza según su tamaño.` },
+  { q: 'Mi negocio no está en el Eje Cafetero. ¿Pueden trabajar conmigo?', a: 'Sí. Las reuniones las hacemos por videollamada y el seguimiento por WhatsApp.' },
+];
+---
+<Base
+  title="Software a la medida, páginas web y tiendas en línea en Armenia | CnD Connections"
+  description={`Páginas web desde ${cop(SINGLES.webPresencia)}, tiendas en línea, inventarios y sistemas a la medida desde ${cop(SINGLES.sistemasDesde)}. Estudio de desarrollo en Armenia, Quindío, con precio cerrado y pagos por entregas.`}
+  waMessage={MSG.software}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Software hecho a la medida de cómo trabaja tu negocio</h1>
+      <div class="hero-row">
+        <p class="lead">Cuando una plantilla o una aplicación genérica no alcanza, construimos la web, la tienda o el sistema que necesitas. Precio cerrado, entregas por etapas y alguien de Armenia que responde.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={wa(MSG.software)} target="_blank" rel="noopener"><WaIcon /> Contar mi idea</a>
+          <a class="btn btn-ghost" href={wa(MSG.web)} target="_blank" rel="noopener">Cotizar una página web</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section builds" aria-labelledby="builds-h">
+    <div class="wrap">
+      <h2 id="builds-h">Lo que construimos</h2>
+      <ul class="build-list">
+        {builds.map((b) => (
+          <li>
+            <h3>{b.t}</h3>
+            <p class="bd">{b.d}</p>
+            <p class="bp">{b.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section proof" aria-labelledby="proof-h">
+    <div class="wrap proof-grid">
+      <div>
+        <h2 id="proof-h">Un sistema que ya construimos: AtendiIA</h2>
+      </div>
+      <div class="proof-copy">
+        <p class="lead">AtendiIA es nuestro propio producto: un asistente que agenda citas por WhatsApp para consultorios y clínicas. Lo diseñamos y programamos de principio a fin.</p>
+        <ul class="check-list">
+          <li>Conexión con la API oficial de WhatsApp de Meta</li>
+          <li>Agenda por profesional que impide citas cruzadas</li>
+          <li>Panel web con chat en vivo y reportes</li>
+          <li>Recordatorios automáticos y manejo de datos según la Ley 1581</li>
+        </ul>
+        <p class="muted">Es el mismo cuidado que ponemos en un sistema para tu negocio.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href={SITE.atendiiaDemoUrl} target="_blank" rel="noopener">Probar la demostración</a>
+          <a href={SITE.atendiiaUrl} target="_blank" rel="noopener">Ver atendiia.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process" aria-labelledby="proceso-h">
+    <div class="wrap">
+      <h2 id="proceso-h" class="measure">Cómo trabajamos un proyecto</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="n" aria-hidden="true">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="terms">
+        <p><strong>Pagos por entregas:</strong> 50 % al empezar, 30 % en la entrega parcial y 20 % al final.</p>
+        <p><strong>Tuyo de verdad:</strong> el dominio y los datos de tu negocio quedan a tu nombre.</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+
+  <Closing
+    title="Cuéntanos qué quieres construir"
+    text="Mándanos un mensaje con tu idea, aunque sea en dos líneas. Te respondemos con preguntas concretas y, si tiene sentido, una reunión."
+    msg={MSG.software}
+  />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
+  .hero h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem); max-width: 15ch; }
+  .hero-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; }
+  @media (max-width: 800px) { .hero-row { grid-template-columns: 1fr; } .hero .lead { font-size: 1.1rem; } }
+
+  .builds { background: var(--surface); border-top: 1px solid var(--line); }
+  .build-list { list-style: none; padding: 0; margin: clamp(2rem, 4vw, 3rem) 0 0; border-top: 2px solid var(--ink); }
+  .build-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.8fr); gap: 0.5rem 2.5rem; align-items: baseline; padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+  .build-list h3 { font-size: var(--step-2); font-stretch: 82%; }
+  .bd { color: var(--muted); max-width: 36rem; }
+  .bp { font-weight: 650; text-align: right; }
+  @media (max-width: 800px) {
+    .build-list li { grid-template-columns: 1fr; }
+    .bp { text-align: left; color: var(--azul); }
+  }
+
+  .proof { background: var(--sun-soft); }
+  .proof-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  .proof-copy { display: grid; gap: 1.4rem; }
+  .proof .lead { color: var(--ink); }
+  @media (max-width: 800px) { .proof-grid { grid-template-columns: 1fr; } }
+
+  .terms { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; padding: 1.5rem clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  @media (max-width: 700px) { .terms { grid-template-columns: 1fr; } }
+</style>

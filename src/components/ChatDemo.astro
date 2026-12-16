@@ -1,0 +1,44 @@
+---
+// Conversación de ejemplo de AtendiIA (texto de docs/landing/copy-salud.md del repo de AtendiIA).
+// Es una ilustración, no una captura de un cliente real.
+const messages = [
+  { from: 'p', text: 'Hola, buenas noches. ¿Tienen cita para limpieza dental esta semana?', time: '10:47 p. m.' },
+  { from: 'b', text: '¡Hola! Claro que sí 😊 Para limpieza dental tengo el jueves a las 9:00 a. m. o el viernes a las 3:30 p. m. ¿Cuál prefieres?', time: '10:47 p. m.' },
+  { from: 'p', text: 'El viernes a las 3:30', time: '10:48 p. m.' },
+  { from: 'b', text: 'Listo, tu cita quedó confirmada para el viernes a las 3:30 p. m. con la Dra. Londoño. Te enviaré un recordatorio el día anterior.', time: '10:48 p. m.' },
+];
+---
+<figure class="phone" aria-label="Ejemplo de conversación: un paciente agenda una cita por WhatsApp a las 10:47 p. m.">
+  <div class="top">
+    <span class="avatar" aria-hidden="true">CS</span>
+    <span><b>Clínica Sonrisa</b><small>en línea</small></span>
+  </div>
+  <ol class="chat">
+    {messages.map((m) => (
+      <li class={m.from === 'p' ? 'in' : 'out'}>
+        <span class="sr-only">{m.from === 'p' ? 'Paciente:' : 'AtendiIA:'}</span>
+        {m.text}
+        <time>{m.time}</time>
+      </li>
+    ))}
+  </ol>
+  <figcaption>Ejemplo ilustrativo. Clínica y profesional ficticios.</figcaption>
+</figure>
+
+<style>
+  .phone {
+    margin: 0; width: min(100%, 22rem);
+    background: #efe9e1; border: 10px solid var(--ink); border-radius: 2.4rem;
+    overflow: hidden; box-shadow: 0 40px 60px -30px rgb(38 58 83 / 0.55);
+  }
+  .top { display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1rem; background: #075e54; color: #fff; }
+  .top b { display: block; font-size: 0.95rem; line-height: 1.2; }
+  .top small { font-size: 0.75rem; opacity: 0.8; }
+  .avatar { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #fff; color: #075e54; font-weight: 700; font-size: 0.8rem; }
+  .chat { list-style: none; margin: 0; padding: 1rem 0.8rem 1.2rem; display: grid; gap: 0.55rem; }
+  .chat li { max-width: 86%; padding: 0.5rem 0.7rem 0.35rem; border-radius: 0.8rem; font-size: 0.9rem; line-height: 1.4; color: #111b21; box-shadow: 0 1px 0 rgb(0 0 0 / 0.08); }
+  .chat time { display: block; text-align: right; font-size: 0.68rem; color: #667781; margin-top: 0.15rem; }
+  .in { background: #fff; justify-self: start; border-top-left-radius: 0.2rem; }
+  .out { background: #d9fdd3; justify-self: end; border-top-right-radius: 0.2rem; }
+  figcaption { padding: 0 1rem 0.9rem; font-size: 0.72rem; color: #667781; text-align: center; }
+</style>

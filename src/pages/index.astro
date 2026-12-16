@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import NeedPicker from '../components/NeedPicker.astro';
+import ChatDemo from '../components/ChatDemo.astro';
+import IgGrid from '../components/IgGrid.astro';
+import WaIcon from '../components/WaIcon.astro';
+import Faq from '../components/Faq.astro';
+import Closing from '../components/Closing.astro';
+import { SITE, wa, MSG, cop, PACKAGES, SINGLES } from '../data/site';
+
+const lines = [
+  {
+    id: 'clinicas',
+    title: 'Consultorios y clínicas',
+    text: 'Una página web que da confianza y un asistente que responde y agenda por WhatsApp mientras tú atiendes. Todo instalado en persona, con capacitación y soporte cada mes.',
+    items: ['Página web del consultorio', 'AtendiIA: citas por WhatsApp las 24 horas', 'Recordatorios a tus pacientes', 'Mantenimiento y soporte mensual'],
+    price: `Desde ${cop(PACKAGES[0].setup)} + ${cop(PACKAGES[0].monthly)} al mes`,
+    href: '/clinicas',
+    cta: 'Ver paquetes',
+  },
+  {
+    id: 'software',
+    title: 'Software a la medida',
+    text: 'Cuando una plantilla no alcanza: webs robustas, tiendas en línea, inventarios y sistemas internos construidos sobre cómo trabaja tu negocio.',
+    items: ['Páginas web y tiendas en línea', 'Inventarios y control de ventas', 'Sistemas internos y paneles', 'Integraciones con WhatsApp'],
+    price: `Webs desde ${cop(SINGLES.webPresencia)}. Sistemas desde ${cop(SINGLES.sistemasDesde)}`,
+    href: '/software-a-medida',
+    cta: 'Ver software a la medida',
+  },
+  {
+    id: 'marca',
+    title: 'Marca y redes sociales',
+    text: 'El lado Design de CnD: diseñamos cómo se ve y cómo habla tu negocio, y manejamos tus redes cada mes para que te encuentren y te escriban.',
+    items: ['Logo e identidad de marca', 'Manejo de Instagram y Facebook', 'Diseño de publicaciones y reels', 'Piezas gráficas e impresos'],
+    price: 'Cotización según tu negocio',
+    href: '/marca-y-redes',
+    cta: 'Ver marca y redes',
+  },
+];
+
+const steps = [
+  { t: 'Hablamos', d: 'En tu negocio o por WhatsApp. Nos cuentas cómo trabajas hoy y qué te quita tiempo o clientes. No tiene costo.' },
+  { t: 'Te enviamos una propuesta', d: 'Por escrito, con lo que incluye, el precio cerrado y la fecha de entrega. Sin letra pequeña.' },
+  { t: 'Diseñamos y construimos', d: 'Diseñamos y desarrollamos. Ves avances reales y das tu opinión antes de publicar.' },
+  { t: 'Lo dejamos funcionando', d: 'Publicamos, capacitamos a tu equipo y seguimos pendientes con el mantenimiento mensual.' },
+];
+
+const faqs = [
+  {
+    q: '¿Trabajan solo en Armenia?',
+    a: 'Atendemos en persona en Armenia, Pereira y el resto del Eje Cafetero. Para otras ciudades de Colombia trabajamos por videollamada y WhatsApp.',
+  },
+  {
+    q: '¿El dominio y la página quedan a mi nombre?',
+    a: 'Sí. El dominio (tunegocio.com) siempre se registra a nombre del cliente. Si algún día decides irte, te llevas tu dominio y tu información.',
+  },
+  {
+    q: 'Ya tengo página web. ¿Puedo contratar solo AtendiIA?',
+    a: `Sí. AtendiIA se contrata por separado desde ${cop(SINGLES.atendiia.monthly)} al mes para un profesional, más la implementación. Si tu web ya funciona bien, no tienes que cambiarla.`,
+  },
+  {
+    q: '¿Cómo se paga un proyecto?',
+    a: 'Por etapas. En los sistemas a la medida es 50 % al empezar, 30 % en la entrega parcial y 20 % al final. En los paquetes y webs, la forma de pago va en la propuesta.',
+  },
+  {
+    q: '¿Qué es una mensualidad y por qué la cobran?',
+    a: 'Una web y un asistente de WhatsApp necesitan hosting, actualizaciones, copias de seguridad y alguien que responda cuando algo cambia. La mensualidad cubre eso para que no tengas que pensar en ello.',
+  },
+];
+---
+<Base
+  title="CnD Connections | Marca, redes, páginas web y software en Armenia"
+  description="Estudio de diseño y desarrollo en Armenia, Quindío. Diseño de marca, manejo de redes sociales, páginas web, AtendiIA (citas por WhatsApp para clínicas) y software a la medida para negocios del Eje Cafetero."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Marca, redes, páginas web y software para negocios del Eje Cafetero</h1>
+        <p class="lead">Somos CnD Connections, un estudio de diseño y desarrollo en {SITE.city}. Diseñamos cómo se ve tu negocio y construimos las herramientas con las que vende, y las dejamos funcionando en persona.</p>
+      </div>
+      <div class="hero-facts">
+        <ul class="facts">
+          <li>Atención en persona en Armenia y Pereira</li>
+          <li>Diseño y tecnología con el mismo equipo</li>
+          <li>Tu dominio y tu información son tuyos</li>
+        </ul>
+      </div>
+      <div class="hero-picker"><NeedPicker /></div>
+    </div>
+  </section>
+
+  <section class="section services" aria-labelledby="servicios-h">
+    <div class="wrap">
+      <h2 id="servicios-h" class="measure">Lo que hacemos</h2>
+      <div class="lines">
+        {lines.map((l) => (
+          <article class="line" id={`linea-${l.id}`}>
+            <div class="line-head">
+              <h3>{l.title}</h3>
+              <p class="price">{l.price}</p>
+            </div>
+            <div class="line-body">
+              <p>{l.text}</p>
+              <ul class="check-list">{l.items.map((i) => <li>{i}</li>)}</ul>
+              <a class="btn btn-ghost" href={l.href}>{l.cta}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section atendiia" aria-labelledby="atendiia-h">
+    <div class="wrap atendiia-grid">
+      <div class="atendiia-copy">
+        <p class="product">AtendiIA, nuestro producto para salud y estética</p>
+        <h2 id="atendiia-h">Tus pacientes escriben a las 10 de la noche. Alguien les responde.</h2>
+        <p>AtendiIA contesta el WhatsApp de tu consultorio, ofrece solo los horarios libres de tu agenda, confirma la cita y le envía recordatorios al paciente. Si la conversación necesita a una persona, te la pasa.</p>
+        <ul class="check-list">
+          <li>Usa la conexión oficial de WhatsApp de Meta: tu número no se bloquea</li>
+          <li>Nunca agenda a dos pacientes a la misma hora</li>
+          <li>Pide la autorización de datos que exige la Ley 1581 y no da consejos médicos</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-sun" href={SITE.atendiiaDemoUrl} target="_blank" rel="noopener">Probar la demostración</a>
+          <a class="link-light" href={SITE.atendiiaUrl} target="_blank" rel="noopener">Conocer AtendiIA en atendiia.com</a>
+        </div>
+      </div>
+      <div class="atendiia-phone"><ChatDemo /></div>
+    </div>
+  </section>
+
+  <section class="section process" aria-labelledby="proceso-h">
+    <div class="wrap">
+      <h2 id="proceso-h" class="measure">Cómo trabajamos</h2>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="n" aria-hidden="true">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section marca" id="marca" aria-labelledby="marca-h">
+    <div class="wrap marca-grid">
+      <div class="marca-copy">
+        <p class="product-ink">Code and Design</p>
+        <h2 id="marca-h">Tu negocio también se juzga por cómo se ve</h2>
+        <p class="lead">Antes de escribirte, tus clientes ya vieron tu Instagram, tu logo y tu aviso. Diseñamos tu identidad de marca y manejamos tus redes cada mes, con contenido pensado para que te escriban, no solo para que te den “me gusta”.</p>
+        <ul class="check-list">
+          <li>Identidad de marca: logo, colores, tipografías y manual</li>
+          <li>Manejo mensual de redes: calendario, diseño, reels, textos y publicación</li>
+          <li>Piezas gráficas: volantes, pendones, menús y presentaciones</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="/marca-y-redes">Ver marca y redes</a>
+          <a href={wa(MSG.diseno)} target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        </div>
+      </div>
+      <div class="marca-visual"><IgGrid compact /></div>
+    </div>
+  </section>
+
+  <section class="section about" id="nosotros" aria-labelledby="nosotros-h">
+    <div class="wrap about-grid">
+      <div class="about-head">
+        <h2 id="nosotros-h">Un estudio del Eje Cafetero, cerca de sus clientes</h2>
+        <img class="about-logo" src="/brand/cnd-logo.png" alt="Logo de CnD Connections: Code and Design Connections" width="590" height="402" loading="lazy" />
+      </div>
+      <div class="about-copy">
+        <p class="lead">CnD Connections nació en Armenia para unir dos cosas que casi siempre se contratan por separado: el diseño (Design) y la tecnología (Code). Diseñamos marcas y contenido, construimos páginas web y sistemas, y creamos AtendiIA, nuestro propio producto para consultorios y clínicas.</p>
+        <p>Trabajamos con pocos clientes a la vez para atender cada proyecto de cerca. El mismo equipo te acompaña desde la primera reunión hasta el soporte: sin intermediarios y sin un asesor distinto cada mes.</p>
+        <ul class="values">
+          <li><b>En persona.</b> Vamos a tu negocio en Armenia, Pereira y el resto del Eje Cafetero.</li>
+          <li><b>Precio cerrado.</b> Sabes cuánto vas a pagar antes de empezar.</li>
+          <li><b>Tuyo de verdad.</b> Tu dominio, tus archivos de marca y tu información quedan a tu nombre.</li>
+        </ul>
+        {SITE.showFoundersNote && (
+          <p class="note">Estamos eligiendo los primeros negocios del Eje Cafetero para trabajar de cerca con ellos. Si quieres ser uno, escríbenos y te contamos las condiciones.</p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+
+  <Closing />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3rem, 7vw, 6rem); }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 clamp(2rem, 5vw, 4.5rem); align-items: center;
+    grid-template-areas: 'copy picker' 'facts picker';
+  }
+  .hero-copy { grid-area: copy; align-self: end; }
+  .hero-facts { grid-area: facts; align-self: start; }
+  .hero-picker { grid-area: picker; }
+  .hero h1 { font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.6rem); }
+  .hero .lead { margin-top: 1.5rem; }
+  .facts { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.5rem; font-weight: 500; }
+  .facts li { display: flex; gap: 0.65rem; align-items: baseline; }
+  .facts li::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--azul); flex: none; transform: translateY(-0.1rem); }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'picker' 'facts'; row-gap: 2rem; }
+    .hero .lead { font-size: 1.1rem; margin-top: 1rem; }
+    .facts { margin-top: 0; }
+  }
+
+  .services { background: var(--surface); border-block: 1px solid var(--line); }
+  .lines { margin-top: clamp(2rem, 4vw, 3rem); border-top: 2px solid var(--ink); }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+  .line h3 { font-size: var(--step-3); font-stretch: 80%; line-height: 1; }
+  .line .price { margin-top: 1rem; font-weight: 650; }
+  .line-body { display: grid; gap: 1.4rem; justify-items: start; }
+  .line-body > p { font-size: var(--step-1); line-height: 1.5; color: var(--muted); max-width: 36rem; }
+  .line .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1.5rem; }
+  @media (max-width: 800px) {
+    .line { grid-template-columns: 1fr; }
+    .line .check-list { grid-template-columns: 1fr; }
+  }
+
+  .atendiia { background: var(--verde-deep); color: #e6efe8; overflow: hidden; }
+  .atendiia-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .atendiia h2 { color: #fff; margin-top: 0.75rem; }
+  .atendiia-copy { display: grid; gap: 1.4rem; justify-items: start; }
+  .atendiia-copy > p:not(.product) { font-size: var(--step-1); line-height: 1.5; max-width: 36rem; }
+  .product { font-weight: 600; color: #9fdcb2; }
+  .atendiia .check-list li::before { background-color: #9fdcb2; }
+  .atendiia-phone { display: grid; justify-items: center; }
+  .link-light { color: #fff; font-weight: 600; }
+  .link-light:hover { color: #c9f0d5; }
+  @media (max-width: 900px) { .atendiia-grid { grid-template-columns: 1fr; } }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+
+
+  .marca { background: var(--sun-soft); }
+  .marca-grid, .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  .marca-grid { align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .marca-copy { display: grid; gap: 1.4rem; justify-items: start; }
+  .marca-copy h2 { margin-top: -0.4rem; }
+  .product-ink { font-weight: 650; color: var(--azul); }
+  .marca .lead { color: var(--ink); }
+  .marca-visual { display: grid; justify-items: center; }
+  .values { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+  .values li { padding-left: 1rem; border-left: 3px solid var(--azul); color: var(--muted); }
+  .values b { color: var(--ink); }
+  @media (max-width: 800px) { .marca-grid, .about-grid { grid-template-columns: 1fr; } }
+
+  .about-head { display: grid; gap: clamp(1.5rem, 4vw, 3rem); justify-items: start; }
+  .about-logo { width: min(100%, 17rem); height: auto; }
+  @media (max-width: 800px) { .about-logo { width: 12rem; } }
+  .about-copy { display: grid; gap: 1.25rem; }
+  .about-copy .lead { color: var(--ink); }
+  .about-copy p:not(.lead) { color: var(--muted); max-width: 38rem; }
+  .about-copy .note { color: var(--ink); background: var(--surface); border-left: 4px solid var(--sun); padding: 1rem 1.2rem; border-radius: 0 var(--radius) var(--radius) 0; }
+
+
+</style>

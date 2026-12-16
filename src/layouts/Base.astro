@@ -1,0 +1,223 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/onest/wght.css';
+import '../styles/global.css';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
+import bodyFont from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { SITE, wa, MSG } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  waMessage?: string;
+  noindex?: boolean;
+}
+const { title, description, waMessage = MSG.general, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+  { href: '/clinicas', label: 'Consultorios y clínicas' },
+  { href: '/software-a-medida', label: 'Software a la medida' },
+  { href: '/marca-y-redes', label: 'Marca y redes' },
+  { href: '/#nosotros', label: 'Quiénes somos' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.name,
+  url: SITE.url,
+  telephone: '+' + SITE.whatsappNumber,
+  ...(SITE.email ? { email: SITE.email } : {}),
+  areaServed: ['Armenia', 'Pereira', 'Manizales', 'Eje Cafetero', 'Colombia'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO' },
+  logo: new URL('/favicon-192.png', SITE.url).href,
+  image: new URL('/brand/cnd-logo.png', SITE.url).href,
+  sameAs: [SITE.instagram],
+  founder: { '@type': 'Person', name: SITE.founder },
+  description,
+};
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f3f5f8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', SITE.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="/" class="home" aria-label="CnD Connections, inicio"><Logo /></a>
+        <nav aria-label="Principal" id="menu" class="menu" data-open="false">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+          <a class="btn btn-primary nav-cta" href={wa(waMessage)} target="_blank" rel="noopener">
+            <WaIcon /> Escríbenos
+          </a>
+        </nav>
+        <button class="toggle" type="button" aria-controls="menu" aria-expanded="false">
+          <span class="sr-only">Abrir menú</span>
+          <span class="burger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div class="foot-brand">
+          <img class="foot-logo" src="/brand/cnd-logo-blanco.png" alt="CnD Connections, Code and Design Connections" width="590" height="402" loading="lazy" />
+          <p>Estudio de diseño y desarrollo: marca, redes, páginas web, citas por WhatsApp y software a la medida. Desde {SITE.city}.</p>
+        </div>
+        <div>
+          <h2 class="foot-h">Servicios</h2>
+          <ul>
+            <li><a href="/clinicas">Consultorios y clínicas</a></li>
+            <li><a href={SITE.atendiiaUrl} target="_blank" rel="noopener">AtendiIA</a></li>
+            <li><a href="/software-a-medida">Software a la medida</a></li>
+            <li><a href="/marca-y-redes">Marca y redes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Contacto</h2>
+          <ul>
+            <li><a href={wa(MSG.general)} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}</a></li>
+            {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+            <li><a href={SITE.instagram} target="_blank" rel="noopener">Instagram {SITE.instagramHandle}</a></li>
+            <li>{SITE.city}, Colombia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-legal">
+        <p>© {new Date().getFullYear()} {SITE.name}</p>
+        <a href="/privacidad">Política de privacidad</a>
+      </div>
+    </footer>
+
+    <a class="wa-float" href={wa(waMessage)} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+      <WaIcon />
+    </a>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.toggle');
+      const menu = document.getElementById('menu');
+      if (btn && menu) {
+        const set = (open: boolean) => {
+          btn.setAttribute('aria-expanded', String(open));
+          menu.dataset.open = String(open);
+          btn.querySelector('.sr-only')!.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+        };
+        btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+        menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+      }
+      const fab = document.querySelector<HTMLElement>('.wa-float');
+      if (fab) {
+        const onScroll = () => fab.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+    </script>
+
+    <style>
+      .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ink); color: #fff; padding: 0.6rem 1rem; border-radius: 8px; }
+      .skip:focus { top: 1rem; }
+
+      .site-header {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--paper) 90%, transparent);
+        backdrop-filter: saturate(1.4) blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+      .home { text-decoration: none; }
+      .menu { display: flex; align-items: center; gap: 1.75rem; }
+      .menu ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+      .menu ul a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.97rem; }
+      .menu ul a:hover, .menu ul a[aria-current='page'] { color: var(--azul); text-decoration: underline; text-decoration-thickness: 2px; }
+      .nav-cta { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.95rem; }
+      .toggle { display: none; }
+
+      @media (max-width: 960px) {
+        .toggle {
+          display: grid; place-items: center; width: 3rem; height: 3rem;
+          border: 0; border-radius: 50%; background: transparent; cursor: pointer; color: var(--ink);
+        }
+        .burger, .burger::before, .burger::after { display: block; width: 1.4rem; height: 2px; background: currentColor; transition: transform 0.2s; }
+        .burger { position: relative; }
+        .burger::before, .burger::after { content: ''; position: absolute; left: 0; }
+        .burger::before { top: -7px; }
+        .burger::after { top: 7px; }
+        .toggle[aria-expanded='true'] .burger { background: transparent; }
+        .toggle[aria-expanded='true'] .burger::before { transform: translateY(7px) rotate(45deg); }
+        .toggle[aria-expanded='true'] .burger::after { transform: translateY(-7px) rotate(-45deg); }
+
+        .menu {
+          position: absolute; left: 0; right: 0; top: 100%;
+          flex-direction: column; align-items: stretch; gap: 1.25rem;
+          padding: 1.25rem var(--gutter) 1.75rem;
+          background: var(--paper); border-bottom: 1px solid var(--line);
+          box-shadow: 0 24px 40px -24px rgb(38 58 83 / 0.35);
+        }
+        .menu[data-open='false'] { display: none; }
+        .menu ul { flex-direction: column; gap: 0; }
+        .menu ul a { display: block; padding: 0.85rem 0; font-size: 1.15rem; border-bottom: 1px solid var(--line); }
+      }
+
+      .site-footer { background: var(--ink); color: #c9d0e3; padding-block: 4rem 2rem; margin-top: 0; }
+      .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+      .foot-logo { width: 11rem; height: auto; }
+      .foot-brand p { margin-top: 1.5rem; max-width: 22rem; }
+      .foot-h { font: 600 0.95rem/1.2 var(--body); letter-spacing: 0; color: #fff; margin-bottom: 0.9rem; }
+      .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+      .site-footer a { color: #c9d0e3; text-decoration: none; }
+      .site-footer a:hover { color: #fff; text-decoration: underline; }
+      .foot-legal { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.14); font-size: var(--step--1); }
+      @media (max-width: 760px) {
+        .foot { grid-template-columns: 1fr; gap: 2rem; }
+        .site-footer { padding-bottom: 6.5rem; }
+      }
+
+      .wa-float {
+        position: fixed; right: 1rem; bottom: 1rem; z-index: 40;
+        display: none; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+        opacity: 0; transform: translateY(1rem); pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+        background: #1f9d55; color: #fff; text-decoration: none; font-weight: 600;
+        box-shadow: 0 10px 24px -8px rgb(38 58 83 / 0.45);
+      }
+      .wa-float svg { width: 1.7rem; height: 1.7rem; }
+      .wa-float.show { opacity: 1; transform: none; pointer-events: auto; }
+      .wa-float:hover { color: #fff; background: #198a4a; }
+      @media (max-width: 960px) { .wa-float { display: grid; } }
+    </style>
+  </body>
+</html>

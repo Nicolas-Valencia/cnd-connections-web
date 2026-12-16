@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, writtenChannel } from '../data/site';
+---
+<Base title="Política de privacidad | CnD Connections" description="Cómo CnD Connections trata los datos personales que nos compartes por WhatsApp o correo, conforme a la Ley 1581 de 2012." noindex={false}>
+  <section class="section">
+    <article class="wrap doc">
+      <h1>Política de privacidad</h1>
+      <p class="upd">Última actualización: 11 de diciembre de 2026</p>
+
+      <p>Esta política explica qué datos personales trata {SITE.name} y para qué, conforme a la Ley 1581 de 2012 de Colombia (habeas data) y sus normas reglamentarias.</p>
+
+      <h2>Quién es el responsable</h2>
+      <p>El responsable del tratamiento es {SITE.name}, persona natural, con domicilio en {SITE.city}, Colombia. Puedes escribirnos por <a href={writtenChannel.href}>{writtenChannel.label}</a>.</p>
+
+      <h2>Qué datos recogemos</h2>
+      <p>Este sitio no tiene formularios, no usa cookies de seguimiento y no tiene herramientas de analítica. No recogemos datos sobre tu navegación.</p>
+      <p>Solo tratamos los datos que tú nos envías por voluntad propia al escribirnos por WhatsApp o por correo: normalmente tu nombre, tu número de teléfono o correo y lo que nos cuentes de tu negocio o proyecto.</p>
+
+      <h2>Para qué los usamos</h2>
+      <p>Usamos esos datos únicamente para responderte, entender lo que necesitas y enviarte una cotización. No los vendemos ni los usamos para otros fines.</p>
+
+      <h2>Servicios de terceros</h2>
+      <p>El botón de WhatsApp te lleva a WhatsApp, un servicio de Meta, que tiene sus propias condiciones y política de privacidad. Si nos escribes por correo, tu mensaje pasa por el proveedor de correo que uses y el que usemos nosotros.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Como titular de los datos tienes derecho a:</p>
+      <ul>
+        <li>Conocer los datos que tenemos sobre ti.</li>
+        <li>Actualizarlos y rectificarlos.</li>
+        <li>Pedir que los suprimamos.</li>
+        <li>Revocar la autorización que nos diste para tratarlos.</li>
+      </ul>
+      <p>Para ejercer cualquiera de estos derechos, escríbenos por <a href={writtenChannel.href}>{writtenChannel.label}</a> indicando qué quieres hacer. Te respondemos dentro de los plazos que fija la ley.</p>
+
+      <h2>AtendiIA</h2>
+      <p>AtendiIA, el producto de agendamiento de citas para clínicas y consultorios, tiene su propia política de privacidad, que puedes leer en <a href="https://atendiia.com/privacidad" target="_blank" rel="noopener">atendiia.com/privacidad</a>.</p>
+
+      <h2>Cambios</h2>
+      <p>Si el sitio empieza a usar formularios, analítica u otras herramientas que traten datos, actualizaremos esta política antes y cambiaremos la fecha de arriba.</p>
+    </article>
+  </section>
+</Base>
+<style>
+  .doc { max-width: 42rem; }
+  .doc h1 { font-size: var(--step-3); margin-bottom: 0.75rem; }
+  .doc h2 { font-size: var(--step-2); margin-top: 2.75rem; margin-bottom: 0.75rem; }
+  .doc p, .doc ul { margin-block: 0 1rem; line-height: 1.65; }
+  .doc ul { padding-left: 1.25rem; }
+  .doc li { margin-bottom: 0.4rem; }
+  .doc a { color: var(--azul); }
+  .upd { color: var(--muted); margin-bottom: 2rem !important; }
+</style>

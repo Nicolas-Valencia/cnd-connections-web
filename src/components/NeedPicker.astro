@@ -1,0 +1,92 @@
+---
+// Selector "¿Qué necesitas?" del inicio. Funciona sin JavaScript (radios + :has).
+// Cada opción muestra la oferta y abre WhatsApp con un mensaje ya escrito.
+import WaIcon from './WaIcon.astro';
+import { wa, MSG, cop, PACKAGES, SINGLES } from '../data/site';
+
+const options = [
+  {
+    id: 'clinica',
+    label: 'Tengo un consultorio o una clínica',
+    body: 'Tu página web y AtendiIA, el asistente que agenda las citas por WhatsApp a cualquier hora. Lo instalamos en persona y capacitamos a tu equipo.',
+    price: `Paquetes desde ${cop(PACKAGES[0].setup)} + ${cop(PACKAGES[0].monthly)} al mes`,
+    more: { href: '/clinicas', text: 'Ver paquetes para clínicas' },
+    msg: MSG.clinica,
+  },
+  {
+    id: 'software',
+    label: 'Necesito una página web o un sistema',
+    body: 'Páginas web para tu negocio, tiendas en línea, inventarios y sistemas hechos a la medida de cómo trabajas.',
+    price: `Webs desde ${cop(SINGLES.webPresencia)}; sistemas desde ${cop(SINGLES.sistemasDesde)}`,
+    more: { href: '/software-a-medida', text: 'Ver software a la medida' },
+    msg: MSG.software,
+  },
+  {
+    id: 'marca',
+    label: 'Necesito marca y redes sociales',
+    body: 'Logo e identidad de marca, manejo mensual de Instagram y Facebook, y piezas gráficas, pensados para el tipo de cliente que quieres atraer.',
+    price: 'Marca como proyecto único; redes como mensualidad. Te cotizamos según tu negocio.',
+    more: { href: '/marca-y-redes', text: 'Ver marca y redes' },
+    msg: MSG.diseno,
+  },
+];
+---
+<form class="picker" onsubmit="return false">
+  <fieldset>
+    <legend>¿Qué necesitas?</legend>
+    <div class="options">
+      {options.map((o, i) => (
+        <label class="opt">
+          <input type="radio" name="need" value={o.id} id={`need-${o.id}`} checked={i === 0} />
+          <span class="dot" aria-hidden="true"></span>
+          <span class="opt-label">{o.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  {options.map((o) => (
+    <div class={`panel panel-${o.id}`} aria-live="polite">
+      <p>{o.body}</p>
+      <p class="price">{o.price}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={wa(o.msg)} target="_blank" rel="noopener"><WaIcon /> Escribir por WhatsApp</a>
+        <a class="more" href={o.more.href}>{o.more.text}</a>
+      </div>
+    </div>
+  ))}
+</form>
+
+<style>
+  .picker {
+    background: var(--surface);
+    border-radius: calc(var(--radius) * 1.6);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    box-shadow: 0 1px 0 var(--line), 0 30px 60px -40px rgb(38 58 83 / 0.5);
+    border: 1px solid var(--line);
+  }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font: 750 var(--step-2)/1.1 var(--display); font-stretch: 85%; letter-spacing: -0.02em; margin-bottom: 1rem; padding: 0; }
+  .options { display: grid; gap: 0.5rem; }
+  .opt {
+    position: relative; display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.8rem; align-items: center;
+    padding: 0.95rem 1rem; border-radius: var(--radius);
+    border: 2px solid var(--line); cursor: pointer;
+    font-weight: 600; font-size: 1.05rem; line-height: 1.3;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .opt:hover { border-color: var(--ink); }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); }
+  .opt:has(input:checked) { background: var(--sun); border-color: var(--sun); }
+  .opt:has(input:checked) .dot { background: var(--ink); box-shadow: inset 0 0 0 4px var(--sun); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+  .panel { display: none; margin-top: 1.4rem; }
+  .picker:has(#need-clinica:checked) .panel-clinica,
+  .picker:has(#need-software:checked) .panel-software,
+  .picker:has(#need-marca:checked) .panel-marca { display: block; }
+  .panel p { color: var(--muted); }
+  .panel .price { margin-top: 0.6rem; color: var(--ink); font-weight: 650; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.2rem; }
+  .more { font-weight: 600; }
+</style>

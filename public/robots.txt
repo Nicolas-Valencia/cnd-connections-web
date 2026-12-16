@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cndconnections.com/sitemap-index.xml

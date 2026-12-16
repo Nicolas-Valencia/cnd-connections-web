@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import ChatDemo from '../components/ChatDemo.astro';
+import WaIcon from '../components/WaIcon.astro';
+import Faq from '../components/Faq.astro';
+import Closing from '../components/Closing.astro';
+import { SITE, wa, MSG, cop, PACKAGES, SINGLES } from '../data/site';
+
+const problems = [
+  { t: 'Te escriben cuando no puedes contestar', d: 'Mientras atiendes, de noche o el fin de semana llegan mensajes pidiendo cita. Si la respuesta tarda horas, el paciente agenda en otro lado.' },
+  { t: 'La agenda vive en el chat', d: 'Capturas, notas sueltas y conversaciones abiertas para saber quién viene mañana. Un descuido y tienes dos pacientes a la misma hora.' },
+  { t: 'Pacientes que no llegan', d: 'Sin un recordatorio a tiempo la cita se olvida y ese espacio queda vacío.' },
+];
+
+const setup = [
+  { t: 'Visita y diagnóstico', d: 'Vamos a tu consultorio, vemos cómo agendas hoy y te mostramos AtendiIA funcionando.' },
+  { t: 'Conexión con WhatsApp', d: 'Conectamos el número de tu consultorio a la API oficial de Meta. Toma unos 15 minutos con tu celular a la mano.' },
+  { t: 'Servicios, horarios y web', d: 'Cargamos tus servicios, duraciones y los horarios de cada profesional, y publicamos tu página web.' },
+  { t: 'Pruebas y capacitación', d: 'Probamos citas reales contigo y le enseñamos a tu equipo a usar la agenda y a tomar una conversación cuando haga falta.' },
+];
+
+const singles = [
+  { t: 'Solo AtendiIA', p: `${cop(SINGLES.atendiia.monthly)} al mes`, d: `Para 1 profesional, más ${cop(SINGLES.atendiia.setup)} de implementación. Si ya tienes una buena página web.`, href: SITE.atendiiaUrl, cta: 'Ver planes en atendiia.com', external: true },
+  { t: 'Solo página web', p: `Desde ${cop(SINGLES.webPresencia)}`, d: `Web de presencia para tu consultorio. Una web completa de clínica parte de ${cop(SINGLES.webClinica)}.`, href: wa(MSG.web), cta: 'Cotizar mi web', external: true },
+  { t: 'Más de 5 profesionales', p: 'Cotización', d: 'Clínicas con varias sedes o muchos profesionales: armamos el paquete según tu operación.', href: wa(MSG.clinica), cta: 'Hablar de mi clínica', external: true },
+];
+
+const faqs = [
+  { q: '¿Mis pacientes tienen que descargar algo?', a: 'No. Escriben al WhatsApp de tu consultorio como siempre. AtendiIA responde desde ese mismo número.' },
+  { q: '¿Me pueden bloquear el número de WhatsApp?', a: 'No. Usamos la API oficial de WhatsApp de Meta, la misma que usan bancos y aerolíneas. Lo que hace que bloqueen números son las aplicaciones no oficiales.' },
+  { q: '¿Qué pasa con los datos de mis pacientes?', a: 'El paciente autoriza el tratamiento de sus datos en el primer mensaje, como exige la Ley 1581. AtendiIA no pregunta síntomas ni guarda información clínica, y las conversaciones se borran solas a los 90 días.' },
+  { q: '¿Reemplaza a mi secretaria?', a: 'No. Le quita las preguntas repetidas (“¿qué horario tienen?”) para que atienda a los pacientes que están en el consultorio. Ella o tú pueden tomar cualquier conversación desde el chat en vivo.' },
+  { q: '¿Cuánto cobra Meta por los mensajes?', a: 'Desde octubre de 2026 Meta cobra cada mensaje que envía una empresa por WhatsApp. Es poco: para unas 300 citas al mes son alrededor de $15.000. Lo paga tu consultorio con una tarjeta registrada en Meta, y te lo dejamos configurado en la implementación.' },
+  { q: '¿Tengo que firmar permanencia?', a: 'No. La mensualidad se paga mes a mes. Si decides no seguir, no renuevas y listo.' },
+];
+---
+<Base
+  title="Página web y citas por WhatsApp para consultorios y clínicas | CnD Connections"
+  description={`Paquetes para consultorios y clínicas del Eje Cafetero: página web + AtendiIA, el asistente que agenda citas por WhatsApp. Desde ${cop(PACKAGES[0].setup)} + ${cop(PACKAGES[0].monthly)} al mes. Instalación en persona en Armenia y Pereira.`}
+  waMessage={MSG.clinica}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Página web y citas por WhatsApp para tu consultorio, instaladas en persona</h1>
+        <p class="lead">Para odontólogos, dermatólogos, clínicas de estética y consultorios con agenda. Hacemos tu web, instalamos AtendiIA en tu WhatsApp y capacitamos a tu equipo, en persona.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={wa(MSG.clinica)} target="_blank" rel="noopener"><WaIcon /> Agendar una visita</a>
+          <a class="btn btn-ghost" href="#paquetes">Ver paquetes y precios</a>
+        </div>
+      </div>
+      <div class="hero-phone"><ChatDemo /></div>
+    </div>
+  </section>
+
+  <section class="section problems" aria-labelledby="problema-h">
+    <div class="wrap">
+      <h2 id="problema-h" class="measure">Cada mensaje sin responder es un paciente que agenda en otro lado</h2>
+      <div class="problem-grid">
+        {problems.map((p) => (
+          <div>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section packages" id="paquetes" aria-labelledby="paquetes-h">
+    <div class="wrap">
+      <div class="pk-head">
+        <h2 id="paquetes-h">Paquetes</h2>
+        <p class="lead">Un pago para dejarlo todo listo y una mensualidad que cubre AtendiIA, el mantenimiento de tu web y el soporte.</p>
+      </div>
+      <div class="pk-grid">
+        {PACKAGES.map((pk) => (
+          <article class="pk">
+            <h3>{pk.name}</h3>
+            <p class="for">{pk.forWho}</p>
+            <div class="money">
+              <p><span class="amount">{cop(pk.setup)}</span> <span class="unit">pago único</span></p>
+              <p><span class="amount">+ {cop(pk.monthly)}</span> <span class="unit">al mes</span></p>
+            </div>
+            <ul class="check-list">{pk.includes.map((i) => <li>{i}</li>)}</ul>
+            <a class="btn btn-primary" href={wa(pk.msg)} target="_blank" rel="noopener"><WaIcon /> Quiero el {pk.name}</a>
+          </article>
+        ))}
+      </div>
+      <p class="fine">Precios en pesos colombianos. El dominio de tu web se registra a tu nombre. Los mensajes de WhatsApp los cobra Meta directamente a tu consultorio (ver preguntas frecuentes).</p>
+
+      <h3 class="singles-h">¿Necesitas solo una parte?</h3>
+      <div class="singles">
+        {singles.map((s) => (
+          <div class="single">
+            <h4>{s.t}</h4>
+            <p class="sp">{s.p}</p>
+            <p class="sd">{s.d}</p>
+            <a href={s.href} target="_blank" rel="noopener">{s.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section setup" aria-labelledby="impl-h">
+    <div class="wrap">
+      <h2 id="impl-h" class="measure">Así lo dejamos funcionando</h2>
+      <p class="lead">No te enviamos un enlace para que lo configures solo. La implementación la hacemos contigo, en tu consultorio.</p>
+      <ol class="steps">
+        {setup.map((s, i) => (
+          <li>
+            <span class="n" aria-hidden="true">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="demo-cta">
+        <p>¿Quieres verlo antes? Escríbele al asistente de una clínica de prueba como si fueras un paciente.</p>
+        <a class="btn btn-sun" href={SITE.atendiiaDemoUrl} target="_blank" rel="noopener">Probar la demostración</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+
+  <Closing
+    title="Te mostramos AtendiIA en tu consultorio"
+    text="Son 15 minutos, sin compromiso. Escríbenos y cuadramos una visita en Armenia, Pereira o el resto del Eje Cafetero."
+    msg={MSG.atendiia}
+  />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero h1 { font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4.2rem); }
+  .hero .lead { margin-top: 1.4rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; margin-top: 2rem; }
+  .hero-phone { display: grid; justify-items: center; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero .lead { font-size: 1.1rem; }
+  }
+
+  .problems { background: var(--ink); color: #c9d0e3; }
+  .problems h2 { color: #fff; }
+  .problem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  .problem-grid > div { border-top: 3px solid var(--sun); padding-top: 1.25rem; display: grid; gap: 0.6rem; align-content: start; }
+  .problem-grid h3 { color: #fff; }
+  @media (max-width: 800px) { .problem-grid { grid-template-columns: 1fr; } }
+
+  .pk-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem clamp(2rem, 5vw, 5rem); align-items: end; }
+  @media (max-width: 800px) { .pk-head { grid-template-columns: 1fr; } }
+  .pk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  @media (max-width: 800px) { .pk-grid { grid-template-columns: 1fr; } }
+  .pk {
+    background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.6);
+    padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 1.4rem; align-content: start; justify-items: start;
+  }
+  .pk h3 { font-size: var(--step-2); font-stretch: 82%; }
+  .pk .for { color: var(--muted); margin-top: -0.6rem; }
+  .money { display: grid; gap: 0.2rem; padding-block: 1.2rem; border-block: 1px solid var(--line); width: 100%; }
+  .amount { font: 750 var(--step-2)/1.1 var(--display); font-stretch: 85%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .money p:last-child .amount { color: var(--azul); }
+  .unit { color: var(--muted); font-weight: 500; }
+  .pk .btn { margin-top: auto; }
+  .fine { margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); max-width: 46rem; }
+
+  .singles-h { margin-top: clamp(3rem, 6vw, 4.5rem); font-size: var(--step-2); font-stretch: 85%; }
+  .singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.5rem; border-top: 2px solid var(--ink); }
+  .single { padding: 1.4rem 1.5rem 1.4rem 0; display: grid; gap: 0.45rem; align-content: start; }
+  .single + .single { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  .single h4 { margin: 0; font-size: 1.1rem; }
+  .sp { font-weight: 700; color: var(--azul); }
+  .sd { color: var(--muted); font-size: 0.97rem; }
+  .single a { font-weight: 600; margin-top: 0.3rem; }
+  @media (max-width: 800px) {
+    .singles { grid-template-columns: 1fr; }
+    .single, .single + .single { padding: 1.3rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  }
+
+  .setup { background: var(--surface); border-top: 1px solid var(--line); }
+  .setup .lead { margin-top: 1rem; }
+  .demo-cta { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.5rem clamp(1.25rem, 3vw, 2rem); background: var(--sun-soft); border-radius: var(--radius); }
+  .demo-cta p { font-weight: 600; font-size: 1.1rem; max-width: 36rem; }
+</style>
