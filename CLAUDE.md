@@ -6,7 +6,7 @@ Decisiones, supuestos y pendientes: `docs/PLAN.md`. Contexto de negocio y precio
 ## Reglas
 - Voz de empresa: siempre "nosotros" (estamos, te enviamos, escríbenos). Nunca primera persona del singular; el sitio no debe verse como proyecto personal.
 - Precios, contacto y paquetes viven SOLO en `src/data/site.ts`. No escribir cifras a mano en las páginas.
-- No publicar: la garantía de 10 citas, el descuento de fundadores (−50 %), la tarifa por hora, testimonios o cifras que no podamos demostrar.
+- No publicar: la garantía de 10 citas, la tarifa por hora, testimonios o cifras que no podamos demostrar. El descuento de fundadores sí se publica ("hasta el 50 % en el pago único", hasta el 31-dic-2026; `FOUNDERS` en site.ts). Los precios de AtendiIA sola no se publican aquí: se enlaza a atendiia.com/#precios.
 - Logo oficial en `brand-src/`; no editar `public/brand/` a mano, se regenera con `npm run brand`. Colores en `src/styles/global.css` (azules del logo).
 - Nada de push ni deploy sin que Nicolás lo pida.
 

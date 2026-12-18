@@ -5,7 +5,7 @@ import ChatDemo from '../components/ChatDemo.astro';
 import IgGrid from '../components/IgGrid.astro';
 import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
-import { SITE, wa, MSG, cop, PACKAGES, SINGLES } from '../data/site';
+import { SITE, wa, MSG, cop, PACKAGES, SINGLES, foundersActive, foundersText } from '../data/site';
 
 const lines = [
   {
@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: 'Ya tengo página web. ¿Puedo contratar solo AtendiIA?',
-    a: `Sí. AtendiIA se contrata por separado desde ${cop(SINGLES.atendiia.monthly)} al mes para un profesional, más la implementación. Si tu web ya funciona bien, no tienes que cambiarla.`,
+    a: 'Sí. AtendiIA se contrata por separado; los planes y precios están en atendiia.com, y en todos la implementación con nosotros es opcional. Si tu web ya funciona bien, no tienes que cambiarla.',
   },
   {
     q: '¿Cómo se paga un proyecto?',
@@ -178,8 +178,8 @@ const faqs = [
           <li><b>Precio cerrado.</b> Sabes cuánto vas a pagar antes de empezar.</li>
           <li><b>Tuyo de verdad.</b> Tu dominio, tus archivos de marca y tu información quedan a tu nombre.</li>
         </ul>
-        {SITE.showFoundersNote && (
-          <p class="note">Estamos eligiendo los primeros negocios del Eje Cafetero para trabajar de cerca con ellos. Si quieres ser uno, escríbenos y te contamos las condiciones.</p>
+        {foundersActive && (
+          <p class="note">{foundersText} <a href={wa(MSG.general)} target="_blank" rel="noopener">Escríbenos</a> y te contamos las condiciones.</p>
         )}
       </div>
     </div>

@@ -4,7 +4,7 @@ import ChatDemo from '../components/ChatDemo.astro';
 import WaIcon from '../components/WaIcon.astro';
 import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
-import { SITE, wa, MSG, cop, PACKAGES, SINGLES } from '../data/site';
+import { SITE, wa, MSG, cop, PACKAGES, SINGLES, foundersActive, foundersText } from '../data/site';
 
 const problems = [
   { t: 'Te escriben cuando no puedes contestar', d: 'Mientras atiendes, de noche o el fin de semana llegan mensajes pidiendo cita. Si la respuesta tarda horas, el paciente agenda en otro lado.' },
@@ -20,7 +20,7 @@ const setup = [
 ];
 
 const singles = [
-  { t: 'Solo AtendiIA', p: `${cop(SINGLES.atendiia.monthly)} al mes`, d: `Para 1 profesional, más ${cop(SINGLES.atendiia.setup)} de implementación. Si ya tienes una buena página web.`, href: SITE.atendiiaUrl, cta: 'Ver planes en atendiia.com', external: true },
+  { t: 'Solo AtendiIA', p: 'Planes en atendiia.com', tag: 'Implementación opcional en todos los planes', d: 'Si ya tienes una buena página web. Hay planes para consultorios y clínicas, y la implementación con nosotros la decides tú.', href: SITE.atendiiaPricingUrl, cta: 'Ver precios de AtendiIA', external: true },
   { t: 'Solo página web', p: `Desde ${cop(SINGLES.webPresencia)}`, d: `Web de presencia para tu consultorio. Una web completa de clínica parte de ${cop(SINGLES.webClinica)}.`, href: wa(MSG.web), cta: 'Cotizar mi web', external: true },
   { t: 'Más de 5 profesionales', p: 'Cotización', d: 'Clínicas con varias sedes o muchos profesionales: armamos el paquete según tu operación.', href: wa(MSG.clinica), cta: 'Hablar de mi clínica', external: true },
 ];
@@ -78,15 +78,19 @@ const faqs = [
           <article class="pk">
             <h3>{pk.name}</h3>
             <p class="for">{pk.forWho}</p>
-            <div class="money">
+            <div class="pay">
               <p><span class="amount">{cop(pk.setup)}</span> <span class="unit">pago único</span></p>
-              <p><span class="amount">+ {cop(pk.monthly)}</span> <span class="unit">al mes</span></p>
+              <ul class="check-list">{pk.setupIncludes.map((i) => <li>{i}</li>)}</ul>
             </div>
-            <ul class="check-list">{pk.includes.map((i) => <li>{i}</li>)}</ul>
+            <div class="pay">
+              <p class="monthly"><span class="amount">+ {cop(pk.monthly)}</span> <span class="unit">al mes</span></p>
+              <ul class="check-list">{pk.monthlyIncludes.map((i) => <li>{i}</li>)}</ul>
+            </div>
             <a class="btn btn-primary" href={wa(pk.msg)} target="_blank" rel="noopener"><WaIcon /> Quiero el {pk.name}</a>
           </article>
         ))}
       </div>
+      {foundersActive && <p class="founders">{foundersText}</p>}
       <p class="fine">Precios en pesos colombianos. El dominio de tu web se registra a tu nombre. Los mensajes de WhatsApp los cobra Meta directamente a tu consultorio (ver preguntas frecuentes).</p>
 
       <h3 class="singles-h">¿Necesitas solo una parte?</h3>
@@ -95,6 +99,7 @@ const faqs = [
           <div class="single">
             <h4>{s.t}</h4>
             <p class="sp">{s.p}</p>
+            {s.tag && <p class="tag">{s.tag}</p>}
             <p class="sd">{s.d}</p>
             <a href={s.href} target="_blank" rel="noopener">{s.cta}</a>
           </div>
@@ -161,9 +166,12 @@ const faqs = [
   }
   .pk h3 { font-size: var(--step-2); font-stretch: 82%; }
   .pk .for { color: var(--muted); margin-top: -0.6rem; }
-  .money { display: grid; gap: 0.2rem; padding-block: 1.2rem; border-block: 1px solid var(--line); width: 100%; }
+  .pay { display: grid; gap: 0.8rem; padding-top: 1.1rem; border-top: 1px solid var(--line); width: 100%; }
+  .pay:last-of-type { padding-bottom: 0.4rem; }
   .amount { font: 750 var(--step-2)/1.1 var(--display); font-stretch: 85%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-  .money p:last-child .amount { color: var(--azul); }
+  .monthly .amount { color: var(--azul); }
+  .founders { margin-top: 1.5rem; max-width: 46rem; background: var(--sun-soft); border-left: 4px solid var(--sun); padding: 0.9rem 1.2rem; border-radius: 0 var(--radius) var(--radius) 0; font-weight: 600; color: var(--ink); }
+  .tag { justify-self: start; background: var(--sun-soft); color: var(--ink); font-size: var(--step--1); font-weight: 650; padding: 0.2rem 0.6rem; border-radius: 999px; }
   .unit { color: var(--muted); font-weight: 500; }
   .pk .btn { margin-top: auto; }
   .fine { margin-top: 1.25rem; font-size: var(--step--1); color: var(--muted); max-width: 46rem; }

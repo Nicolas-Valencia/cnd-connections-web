@@ -17,10 +17,20 @@ export const SITE = {
   instagramHandle: '@cndconnections',
   atendiiaUrl: 'https://atendiia.com',
   atendiiaDemoUrl: 'https://app.atendiia.com/demo',
+  // Los planes de AtendiIA sola se publican solo en su landing.
+  atendiiaPricingUrl: 'https://atendiia.com/#precios',
   founder: 'Nicolás Valencia',
-  // Mostrar el texto de "primeros consultorios" (sin cifras de descuento).
-  showFoundersNote: true,
 };
+
+// Clientes fundadores (decidido 2026-12-18): se publica "hasta el 50 % en el pago único" hasta fin de año.
+// La web es estática: la nota se oculta sola en el primer build después de la fecha límite.
+export const FOUNDERS = {
+  deadline: '2026-12-31T23:59:59-05:00',
+  deadlineLabel: '31 de diciembre de 2026',
+  maxDiscount: 50,
+};
+export const foundersActive = Date.now() <= Date.parse(FOUNDERS.deadline);
+export const foundersText = `Clientes fundadores: si empiezas con nosotros antes del ${FOUNDERS.deadlineLabel}, tienes descuentos de hasta el ${FOUNDERS.maxDiscount}\u00a0% en el pago único.`;
 
 export function wa(message: string): string {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -49,39 +59,40 @@ export const PACKAGES = [
     id: 'consultorio',
     name: 'Consultorio Digital',
     forWho: 'Un profesional con agenda propia: odontología, dermatología, estética, terapias.',
-    setup: 1_200_000,
+    setup: 1_250_000,
     monthly: 199_000,
     msg: MSG.consultorioDigital,
-    includes: [
+    setupIncludes: [
       'Página web del consultorio: servicios, ubicación, horarios y botón de WhatsApp',
-      'AtendiIA para 1 profesional: agenda citas por WhatsApp las 24 horas',
-      'Conexión con la API oficial de WhatsApp de Meta',
-      'Implementación en persona: servicios, horarios y pruebas',
-      'Capacitación para ti y tu recepción',
-      'Mantenimiento de la web y soporte cada mes',
+      'Configuración de AtendiIA con la API oficial de WhatsApp de Meta, tus servicios y horarios',
+      'Capacitación sobre AtendiIA para ti y tu recepción',
+    ],
+    monthlyIncludes: [
+      'AtendiIA para 1 profesional, con soporte',
+      'Mantenimiento de la página web',
     ],
   },
   {
     id: 'clinica',
     name: 'Clínica Digital',
     forWho: 'Clínicas y centros con 2 a 5 profesionales y varias especialidades.',
-    setup: 2_400_000,
+    setup: 2_450_000,
     monthly: 319_000,
     msg: MSG.clinicaDigital,
-    includes: [
+    setupIncludes: [
       'Web completa de la clínica: especialidades, equipo, servicios y ubicación',
-      'AtendiIA para 2 a 5 profesionales, con la agenda de cada uno',
-      'Conexión con la API oficial de WhatsApp de Meta',
-      'Implementación en persona con todo tu equipo',
+      'Configuración e implementación de AtendiIA en persona, con la agenda de cada profesional',
       'Capacitación para profesionales y recepción',
-      'Mantenimiento de la web y soporte cada mes',
+    ],
+    monthlyIncludes: [
+      'AtendiIA para 2 a 5 profesionales, con soporte',
+      'Mantenimiento de la página web',
     ],
   },
 ] as const;
 
-// Piezas sueltas (para quien ya tiene web o solo quiere el bot).
+// Piezas sueltas. Los precios de AtendiIA sola no van aquí: están en atendiia.com (SITE.atendiiaPricingUrl).
 export const SINGLES = {
-  atendiia: { monthly: 149_000, setup: 350_000 },
   webPresencia: 1_000_000,
   webClinica: 2_000_000,
   mantenimiento: 80_000,

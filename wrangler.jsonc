@@ -1,0 +1,14 @@
+// Despliegue en Cloudflare Workers (solo archivos estáticos, sin código de servidor).
+// Cloudflare ejecuta `npm run build` y luego `npx wrangler deploy`, que sube la carpeta dist/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cnd-connections-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /clinicas sirve clinicas.html y /clinicas/ redirige a /clinicas (igual que el canonical).
+    "html_handling": "drop-trailing-slash",
+    // Rutas que no existen muestran 404.html con estado 404.
+    "not_found_handling": "404-page"
+  }
+}

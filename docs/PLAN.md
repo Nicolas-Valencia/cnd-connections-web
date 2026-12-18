@@ -21,7 +21,7 @@ Una sola web para enviar a cualquier prospecto: qué es CnD, qué vende (clínic
 
 ## Supuestos (confirmar con Nicolás)
 - Dominio `cndconnections.com`: es de Nicolás, en Hostinger (hoy en página de parqueo). Sin buzón de correo todavía: `SITE.email` vacío oculta el correo y la privacidad usa WhatsApp.
-- Se publican precios de paquetes y "desde"; no se publica la garantía ni el −50 % de fundadores. Se muestra una nota genérica de "primeros negocios" (`showFoundersNote` en site.ts).
+- Se publican precios de paquetes y "desde"; no se publica la garantía. Desde 2026-12-18 se publica la nota de clientes fundadores ("hasta el 50 % en el pago único" hasta el 31-dic-2026, `FOUNDERS` en site.ts; se oculta sola en el primer build después de esa fecha). Paquetes: Consultorio Digital $1.250.000 + $199.000/mes, Clínica Digital $2.450.000 + $319.000/mes. AtendiIA sola: solo enlace a atendiia.com/#precios (implementación opcional en todos los planes).
 - "Te respondemos el mismo día hábil".
 - Sin foto de Nicolás (falta).
 
