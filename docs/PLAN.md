@@ -12,7 +12,7 @@ Una sola web para enviar a cualquier prospecto: qué es CnD, qué vende (clínic
 
 ## Logo (recibido 2026-12-15)
 - Originales en `brand-src/` (símbolo solo y logo completo "Code and Design Connections"). `npm run brand` genera `public/brand/*` (recortados, sin el punto suelto del original, versión blanca a una tinta) y los favicons.
-- Dónde va: símbolo + nombre en el encabezado; logo completo a color en "Quiénes somos"; logo completo en blanco en el pie; símbolo en favicon/ícono de iPhone; logo completo en la imagen para compartir (`npm run og`).
+- Dónde va: símbolo + nombre en el encabezado; logo completo a color en "Quiénes somos"; logo completo en blanco en el pie; favicon e íconos (2026-12-17): símbolo blanco sobre azul marino tipo app (favicon.ico 16/32/48, PNG 16/32, apple-touch-icon, icon-192/512 y maskable para Android vía site.webmanifest), porque el símbolo a color se perdía en pestañas oscuras; logo completo en la imagen para compartir (`npm run og`).
 - Colores del logo: azul acero #405b88, azul marino #263a53, gris #8b8b89. La web usa los dos azules como color principal y de texto.
 
 ## Diseño
@@ -26,6 +26,9 @@ Una sola web para enviar a cualquier prospecto: qué es CnD, qué vende (clínic
 - Sin foto de Nicolás (falta).
 
 - Marca y redes: "los archivos de tu marca son tuyos", rondas de ajuste definidas en la propuesta y que se puede sumar redes a la mensualidad de los paquetes de clínicas.
+
+## Publicación
+- `vercel.json` con `cleanUrls` (sirve /clinicas sin .html y redirige las .html) y sin barra final, igual que la URL canónica y el sitemap.
 
 ## Pendiente
 - Marca y redes: decidido (2026-12-15) que NO se publican precios; siempre cotización por negocio.

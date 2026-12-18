@@ -15,8 +15,11 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, waMessage = MSG.general, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// En el build las rutas llegan como /clinicas.html o /index.html: se limpian para la URL canónica y el menú activo.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(path, SITE.url).href;
+// Versión de los íconos: súbela cuando cambie el favicon para que los navegadores no muestren el guardado.
+const ICONS_V = 'v=2';
 
 const nav = [
   { href: '/clinicas', label: 'Consultorios y clínicas' },
@@ -34,7 +37,7 @@ const jsonLd = {
   ...(SITE.email ? { email: SITE.email } : {}),
   areaServed: ['Armenia', 'Pereira', 'Manizales', 'Eje Cafetero', 'Colombia'],
   address: { '@type': 'PostalAddress', addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO' },
-  logo: new URL('/favicon-192.png', SITE.url).href,
+  logo: new URL('/icon-512.png', SITE.url).href,
   image: new URL('/brand/cnd-logo.png', SITE.url).href,
   sameAs: [SITE.instagram],
   founder: { '@type': 'Person', name: SITE.founder },
@@ -48,13 +51,15 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`/favicon.ico?${ICONS_V}`} sizes="48x48" />
+    <link rel="icon" href={`/favicon-32.png?${ICONS_V}`} type="image/png" sizes="32x32" />
+    <link rel="icon" href={`/favicon-16.png?${ICONS_V}`} type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href={`/apple-touch-icon.png?${ICONS_V}`} />
+    <link rel="manifest" href={`/site.webmanifest?${ICONS_V}`} />
     <meta name="theme-color" content="#f3f5f8" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
